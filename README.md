@@ -1,52 +1,43 @@
 # Competitive Typing
 
-**Yazma pratiğinden bire bir rekabete.**
+A product and architecture project for ranked, head-to-head typing, with a focus on reproducible scoring and fair matchmaking.
 
-Competitive Typing, İngilizce yazma pratiğini kısa düellolarla birleştirmeyi amaçlayan
-bir web projesi. Hedef, kendi hızını takip ederken benzer seviyedeki oyuncularla
-aynı metin üzerinde yarışabilmek ve ilerlemeni anlaşılır bir Elo puanıyla görmek.
+**Status:** M0 · design and workspace scaffold · **Stack:** Planned React · TypeScript · Vite · Fastify · Socket.IO · Supabase
 
-> **Proje durumu:** Planlama ve workspace iskeleti hazır. Oynanabilir uygulama henüz
-> geliştirilmedi; aşağıdakiler ilk sürüm için planlanan deneyimdir.
+## What it does
 
-## Planlanan deneyim
+- Defines solo practice, 30-second ranked duels, private invitations and clearly labeled recorded opponents.
+- Defines server-authoritative time and score, an Elo ranking and a distinction between ranked and unranked play.
+- Documents real-time integrity, data minimization and the decisions behind the workspace layout.
 
-- **Hemen pratik:** Hesap açmadan 15, 30 veya 60 saniyelik solo testler;
-  hız, doğruluk ve sonuç geçmişi.
-- **30 saniyelik düellolar:** İki oyuncu, aynı İngilizce kelimeler ve aynı süre.
-  Tek ranked kuyruğu, maç sonuçlarına dayanan tek Elo puanı.
-- **Davetle oyna:** Bir bağlantıyla özel, puansız düello ve rövanş.
-- **Kayıtlı rakibe karşı dene:** İzinle kaydedilmiş geçmiş bir performansla puansız
-  yarış; kayıtlı rakip olduğu her zaman açıkça belirtilir.
-- **Gelişimini takip et:** Temel profil, maç geçmişi ve ranked sıralaması.
+## Getting started
 
-İlk ranked deneyimi masaüstü ve fiziksel klavye için tasarlanıyor. Solo pratik ve
-hesap ekranlarının mobilde de kullanılabilir olması hedefleniyor.
+Use Node.js 24 and the pnpm version pinned in [`package.json`](./package.json). From the root:
 
-## Rekabetin temeli
+```sh
+pnpm install --frozen-lockfile
+pnpm check:repo
+```
 
-Sonuçlar doğru yazılan karakter sayısına dayanır; hatayı düzeltmeden ilerlenmez.
-Ranked maçlarda süre, skor ve puan değişiminin yetkisi sunucudadır. Solo sonuçlar,
-özel düellolar ve kayıtlı rakipler Elo puanını etkilemez.
+## Project structure
 
-Temel pratik ve erişilebilirlik araçları ücretsiz olacak. Ücretli rekabet avantajı
-sunulmayacak. İlk sürüm kısa, anlaşılır ve tekrar oynanabilir bir deneyime odaklanıyor.
+- [`apps/`](./apps/) reserves web and server entry points.
+- [`packages/`](./packages/) reserves shared contracts and typing logic.
+- [`docs/adr/`](./docs/adr/) records key architecture and product decisions.
 
-## Projeyi incele
+## Validation
 
-- [Ürün kapsamı ve oyun kuralları](competitive_typing_platform_project.md)
-- [Ekranlar ve kullanıcı deneyimi](competitive_typing_platform_ui_ux.md)
-- [Elo ve eşleştirme kuralları](docs/RANKING_MATCHMAKING.md)
-- [Yol haritası](docs/ROADMAP.md) · [Güncel geliştirme durumu](docs/STATUS.md)
-- [Pazara giriş ve kullanıcı edinimi araştırması](GO_TO_MARKET.md)
+`pnpm check:repo` checks repository metadata and documentation. Application tests arrive with the runnable foundation.
 
-## Geliştirme
+## Scope and limitations
 
-Planlanan stack: **React, TypeScript ve Vite**; **Node.js, Fastify ve Socket.IO**;
-**Supabase PostgreSQL/Auth**. Uygulama bağımlılıkları henüz eklenmedi.
+The browser game and ranked matchmaking are planned. The active milestone is toolchain and application bootstrap.
 
-Kurulum ve mevcut komutlar için [geliştirme rehberine](docs/DEVELOPMENT.md),
-katkı kuralları için [AGENTS.md](AGENTS.md) dosyasına bakabilirsin.
-[Teknik mimari](docs/ARCHITECTURE.md), [test stratejisi](docs/TESTING.md),
-[deployment rehberi](docs/DEPLOYMENT.md) ve [güvenlik politikası](SECURITY.md)
-ayrı belgelerde tutuluyor.
+## Documentation
+
+- [Product rules](./competitive_typing_platform_project.md)
+- [Ranking and matchmaking](./docs/RANKING_MATCHMAKING.md)
+- [Current status](./docs/STATUS.md)
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Development](./docs/DEVELOPMENT.md)
+- [Market and acquisition research](./GO_TO_MARKET.md)
