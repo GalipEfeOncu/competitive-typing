@@ -41,3 +41,7 @@ The browser game and ranked matchmaking are planned. The active milestone is too
 - [Architecture](./docs/ARCHITECTURE.md)
 - [Development](./docs/DEVELOPMENT.md)
 - [Market and acquisition research](./GO_TO_MARKET.md)
+
+## License
+
+[MIT License](./LICENSE).
